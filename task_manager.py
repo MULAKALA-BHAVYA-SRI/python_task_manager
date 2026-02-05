@@ -40,6 +40,20 @@ def mark_completed():
     except ValueError:
         print("Please enter a valid number.")
 
+def delete_task():
+    view_tasks()
+    if not tasks:
+        return
+    try:
+        choice = int(input("Enter task number to delete: "))
+        if 1 <= choice <=len(tasks):
+            removed_task = tasks.pop(choice - 1)
+            save_tasks()
+            print(f"Task '{removed_task['title']}' deleted successfully!")
+        else:
+            print("Invalid task number.")
+    except ValueError:
+        print("Please enter a valid number.")
 load_tasks()
 
 while True:
@@ -48,6 +62,7 @@ while True:
     print("2. View Tasks")
     print("3. Mark Task as Completed")
     print("4. Exit")
+    print("5. Delete Task")
 
     option = input("Choose an option: ")
 
@@ -60,5 +75,7 @@ while True:
     elif option == "4":
         print("Exiting... Goodbye!")
         break
+    elif option == "5":
+        delete_task()
     else:
         print("Invalid option. Try again.")
