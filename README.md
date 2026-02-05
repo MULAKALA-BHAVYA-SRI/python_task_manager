@@ -23,12 +23,13 @@ This project allows users to manage daily tasks efficiently with persistent stor
 ---
 
 ## Project Structure
+```
 python-task-manager/
 │
 ├── task_manager.py
 ├── tasks.json
 ├── README.md
-
+```
 ---
 
 ## How to Run the Project
